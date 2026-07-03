@@ -3,6 +3,7 @@ import io
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 import seaborn as sns
 import logger_setup
 import logging
@@ -88,10 +89,23 @@ top_stores = df.groupby('Store')['Weekly_Sales'].sum().sort_values(ascending=Fal
 logging.info(f"Top 10 Stores:\n {top_stores}")
 
 # Create Graph
-plt.figure(figsize=(8,6))
+plt.figure(figsize=(10,6))
 top_stores.plot(kind='barh', color='seagreen')
 plt.title("Top 10 Stores by Total Sales")
 plt.gca().invert_yaxis()
+
+def millions_billion(x, pos):
+    if abs(x) >= 1e9:
+        return f'{x/1e9:.0f}B'
+    elif abs(x) >= 1e6:
+        return f'{x/1e6:.0f}M'
+    elif abs(x) >= 1e3:
+        return f'{x/1e3:.0f}K'
+    else:
+        return str(int(x))
+# Remove Scientific notation
+plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(millions_billion))
+
 plt.tight_layout()
 plt.savefig("./Graph/top_stores.png")
 plt.show()
@@ -104,6 +118,8 @@ logging.info(f"Correlation between Economy vs Sales:\n {corr}")
 plt.figure(figsize=(7,5))
 sns.heatmap(corr, annot=True, cmap='coolwarm', fmt='.2f')
 plt.title("Correlation: Economic Factors vs Sales")
+plt.ylabel("Stores")
+plt.xlabel("Total Sales")
 plt.tight_layout()
 plt.savefig("./Graph/walmart_correlation.png")
 plt.show()
