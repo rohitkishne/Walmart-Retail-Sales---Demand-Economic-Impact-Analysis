@@ -105,7 +105,8 @@ def millions_billion(x, pos):
         return str(int(x))
 # Remove Scientific notation
 plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(millions_billion))
-
+plt.ylabel("Stores")
+plt.xlabel("Total Sales")
 plt.tight_layout()
 plt.savefig("./Graph/top_stores.png")
 plt.show()
@@ -118,8 +119,6 @@ logging.info(f"Correlation between Economy vs Sales:\n {corr}")
 plt.figure(figsize=(7,5))
 sns.heatmap(corr, annot=True, cmap='coolwarm', fmt='.2f')
 plt.title("Correlation: Economic Factors vs Sales")
-plt.ylabel("Stores")
-plt.xlabel("Total Sales")
 plt.tight_layout()
 plt.savefig("./Graph/walmart_correlation.png")
 plt.show()
