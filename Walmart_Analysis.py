@@ -89,7 +89,7 @@ top_stores = df.groupby('Store')['Weekly_Sales'].sum().sort_values(ascending=Fal
 logging.info(f"Top 10 Stores:\n {top_stores}")
 
 # Create Graph
-plt.figure(figsize=(10,6))
+plt.figure(figsize=(10,8))
 top_stores.plot(kind='barh', color='seagreen')
 plt.title("Top 10 Stores by Total Sales")
 plt.gca().invert_yaxis()
@@ -103,6 +103,7 @@ def millions_billion(x, pos):
         return f'{x/1e3:.0f}K'
     else:
         return str(int(x))
+
 # Remove Scientific notation
 plt.gca().xaxis.set_major_formatter(ticker.FuncFormatter(millions_billion))
 plt.ylabel("Stores")
